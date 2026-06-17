@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collate &amp; Create — Paid Advertising that Works for Your Bottom Line</title>
+<meta name="description" content="Collate & Create — performance paid media for B2B & e-commerce. Google Ads, Meta, LinkedIn, Bing & TikTok campaigns that turn ad spend into measurable revenue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN TOKENS (sampled from the C&C deck) ============ */
+:root{
+  --petrol:#103a44;        /* deep teal — primary dark */
+  --petrol-deep:#0c2d35;
+  --cyan:#2f9bb3;          /* mid teal accent */
+  --sage:#9cc0c7;          /* dusty sage */
+  --sage-soft:#bdd6da;
+  --coral:#f23b5e;         /* coral / pink accent */
+  --amber:#f2a23e;         /* gold / amber accent */
+  --paper:#efeeea;         /* textured off-white */
+  --paper-2:#f6f5f1;
+  --card:#f4f3f0;
+  --ink:#102a31;
+  --ink-soft:#3c5258;
+  --white:#ffffff;
+
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Mukta',-apple-system,system-ui,sans-serif;
+
+  --maxw:1200px;
+  --r:18px;
+  --shadow:0 18px 40px -18px rgba(16,42,49,.45);
+  --shadow-sm:0 10px 22px -14px rgba(16,42,49,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* concrete-paper grain overlay used across light sections */
+.grain::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+section{position:relative}
+
+h1,h2,h3,.serif{font-family:var(--serif)}
+.eyebrow{
+  font-family:var(--sans);font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+  font-size:.72rem;display:inline-block;
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;cursor:pointer;border:none;
+  font-family:var(--sans);font-weight:600;font-size:1rem;
+  padding:.9em 1.7em;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s;
+  position:relative;
+}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 26px -10px rgba(242,59,94,.7)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px -10px rgba(242,59,94,.8)}
+.btn-ghost{background:transparent;color:var(--petrol);border:1.5px solid rgba(16,58,68,.28)}
+.btn-ghost:hover{background:var(--petrol);color:#fff;border-color:var(--petrol);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--petrol)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ============ NAV ============ */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;transition:background .35s,box-shadow .35s,padding .35s;
+}
+header.nav.scrolled{background:rgba(239,238,234,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(16,58,68,.08);padding:12px 32px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:34px;width:auto}
+.brand .bn{font-family:var(--serif);font-weight:600;font-size:1.28rem;color:var(--petrol);line-height:1;letter-spacing:.01em}
+.brand .bn small{display:block;font-family:var(--sans);font-weight:600;letter-spacing:.26em;font-size:.52rem;color:var(--cyan);text-transform:uppercase;margin-top:3px}
+nav.links{display:flex;align-items:center;gap:30px}
+nav.links a{font-weight:500;font-size:.96rem;color:var(--ink-soft);transition:color .2s;position:relative}
+nav.links a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--coral);transition:width .25s}
+nav.links a:hover{color:var(--petrol)}
+nav.links a:hover::after{width:100%}
+nav.links .btn{padding:.6em 1.3em;font-size:.92rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2.5px;background:var(--petrol);border-radius:2px;transition:.3s}
+
+/* ============ HERO ============ */
+.hero{padding:160px 0 90px;overflow:hidden;background:linear-gradient(180deg,#f1f0ec 0%,#eceae4 100%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero .wm{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--petrol);margin-bottom:30px;letter-spacing:.01em}
+.hero .paid{font-family:var(--serif);letter-spacing:.42em;text-transform:uppercase;color:var(--petrol);font-weight:500;font-size:1.05rem;margin-bottom:4px}
+.hero h1{
+  font-size:clamp(3.6rem,9vw,7rem);font-weight:600;line-height:.92;color:var(--petrol);
+  letter-spacing:-.01em;position:relative;display:inline-block;
+}
+.hero h1 .o{color:var(--sage)}
+.dash{height:4px;width:230px;max-width:60%;margin:34px 0 26px;
+  background-image:linear-gradient(90deg,var(--coral) 0 60%,transparent 0);
+  background-size:24px 100%;background-repeat:repeat-x;border-radius:2px}
+.hero .channels{font-size:1.28rem;color:var(--cyan);font-weight:600;line-height:1.45}
+.hero .channels b{color:var(--petrol)}
+.hero .sub{color:var(--ink-soft);font-size:1.05rem;margin-top:6px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+
+/* organic blob photo */
+.photo-wrap{position:relative;justify-self:center}
+.blob{
+  width:min(440px,86vw);aspect-ratio:1/1.12;position:relative;
+  background:#fff;
+  border-radius:62% 38% 56% 44% / 50% 54% 46% 50%;
+  box-shadow:var(--shadow);overflow:hidden;
+  animation:morph 14s ease-in-out infinite;
+}
+@keyframes morph{
+  0%,100%{border-radius:62% 38% 56% 44% / 50% 54% 46% 50%}
+  50%{border-radius:46% 54% 40% 60% / 58% 42% 58% 42%}
+}
+.blob img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.photo-wrap .badge{
+  position:absolute;left:-22px;top:30px;background:var(--petrol);color:#fff;
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);z-index:3;
+}
+.photo-wrap .badge .n{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1;color:var(--amber)}
+.photo-wrap .badge .l{font-size:.72rem;letter-spacing:.06em;opacity:.85;margin-top:3px}
+.photo-wrap .badge2{
+  position:absolute;right:-14px;bottom:54px;background:var(--coral);color:#fff;
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);z-index:3;
+}
+.photo-wrap .badge2 .n{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1}
+.photo-wrap .badge2 .l{font-size:.72rem;letter-spacing:.06em;opacity:.9;margin-top:3px}
+
+/* contact strip under hero */
+.hero-strip{background:var(--petrol);color:#fff;position:relative;z-index:2}
+.hero-strip .wrap{display:flex;flex-wrap:wrap;gap:20px 50px;align-items:center;justify-content:center;padding:18px 28px}
+.hero-strip a,.hero-strip span{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:#e9efee}
+.hero-strip .amber{color:var(--amber)}
+.hero-strip svg{width:18px;height:18px;flex:none}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav.links{display:none}
+  .burger{display:flex}
+  .hero .grid{grid-template-columns:1fr;gap:48px}
+  .hero{padding:130px 0 70px}
+  .photo-wrap{order:-1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/logo.png" alt="Collate & Create logo">
+    <span class="bn">Collate &amp; Create<small>Paid Advertising</small></span>
+  </a>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#results">Results</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#process">Process</a>
+    <a class="btn btn-primary" href="#contact">Book a call <span class="arr">→</span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- mobile menu -->
+<div id="mobileMenu" style="position:fixed;inset:0;z-index:99;background:var(--petrol);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+  <a href="#about" style="color:#fff;font-size:1.5rem;font-family:var(--serif)">About</a>
+  <a href="#results" style="color:#fff;font-size:1.5rem;font-family:var(--serif)">Results</a>
+  <a href="#services" style="color:#fff;font-size:1.5rem;font-family:var(--serif)">Services</a>
+  <a href="#pricing" style="color:#fff;font-size:1.5rem;font-family:var(--serif)">Pricing</a>
+  <a href="#process" style="color:#fff;font-size:1.5rem;font-family:var(--serif)">Process</a>
+  <a href="#contact" class="btn btn-primary">Book a free call →</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero grain" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="wm reveal">Collate &amp; Create</div>
+        <div class="paid reveal">Paid Advertising</div>
+        <h1 class="reveal">P<span class="o">O</span>RTF<span class="o">O</span>LI<span class="o">O</span></h1>
+        <div class="dash reveal"></div>
+        <p class="channels reveal"><b>Google Ads</b> | <b>Meta</b> | <b>LinkedIn</b> | <b>Bing</b> | <b>TikTok</b></p>
+        <p class="sub reveal">Performance Paid Media — B2B &amp; E-commerce.<br>Turning ad spend into measurable revenue, not just impressions.</p>
+        <div class="cta-row reveal">
+          <a href="#contact" class="btn btn-primary">Book a free discovery call <span class="arr">→</span></a>
+          <a href="#results" class="btn btn-ghost">See the results</a>
+        </div>
+      </div>
+      <div class="photo-wrap reveal">
+        <div class="badge"><div class="n">£70K</div><div class="l">Largest monthly<br>budget managed</div></div>
+        <div class="blob"><img src="assets/jessica.png" alt="Jessica Wylde, founder of Collate & Create"></div>
+        <div class="badge2"><div class="n">6&nbsp;yrs</div><div class="l">Hands-on<br>paid media</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hero-strip">
+  <div class="wrap">
+    <a href="mailto:collate.create@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="amber">collate.create@gmail.com</span></a>
+    <a href="tel:07714732025"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><span class="amber">07714 732025</span></a>
+    <span>UK-based · All clients UK</span>
+  </div>
+</div>
+
+<style>
+/* ============ ABOUT ============ */
+.about{padding:110px 0;background:var(--paper-2)}
+.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.about h2{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;color:var(--petrol);line-height:1.02;letter-spacing:-.01em}
+.about .lead{font-size:1.5rem;color:var(--petrol);font-weight:500;margin:26px 0 18px;line-height:1.35}
+.about p.body{color:var(--ink-soft);font-size:1.06rem;max-width:46ch}
+.about .stat-line{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--amber);font-weight:500;line-height:1.4}
+.brands-card{background:var(--cyan);border-radius:26px;padding:34px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.brands-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border:30px solid rgba(255,255,255,.12);border-radius:50%}
+.brands-card .h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;position:relative;z-index:2}
+.brands-card .h b{font-family:var(--serif);font-size:2.5rem;color:#fff;font-weight:600;line-height:1}
+.brands-card .h i{font-family:var(--serif);font-style:italic;color:var(--petrol);font-size:1.3rem}
+.brand-row{background:var(--paper-2);border-radius:13px;padding:15px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 8px 16px -12px rgba(0,0,0,.45);position:relative;z-index:2;transition:transform .25s}
+.brand-row:hover{transform:translateX(6px)}
+.brand-row .nm{font-weight:600;color:var(--petrol)}
+.brand-row .tag{font-size:.82rem;color:var(--cyan);font-weight:600;text-align:right}
+.brand-row:last-child{margin-bottom:0}
+
+/* ============ RESULTS / CASE STUDIES ============ */
+.results{padding:110px 0;background:var(--petrol);color:#fff}
+.results .head{max-width:680px;margin-bottom:18px}
+.results .eyebrow{color:var(--sage)}
+.results h2{font-size:clamp(2.6rem,5vw,4rem);font-weight:600;line-height:1.04;margin:10px 0 12px}
+.results .head p{color:#bcd2d6;font-size:1.05rem}
+.case{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px;margin-top:30px;position:relative;overflow:hidden;
+}
+.case::before{content:"";position:absolute;right:-40px;top:-60px;width:280px;height:280px;opacity:.06;
+  background:radial-gradient(circle at 30% 30%,#fff 0,transparent 60%),
+  conic-gradient(from 40deg at 60% 60%,#fff,transparent 40%);
+  transform:rotate(20deg)}
+.case .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
+.case .csnum{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.case h3{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;line-height:1;margin:6px 0 14px}
+.case .chan{color:#bcd2d6;font-size:.98rem;line-height:1.5}
+.case .chan b{color:#fff;font-weight:600}
+.case .sector{display:inline-block;margin-top:10px;background:rgba(156,192,199,.18);color:var(--sage);font-weight:600;font-size:.78rem;padding:5px 12px;border-radius:999px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;position:relative;z-index:2}
+.stat{background:var(--paper-2);border-radius:16px;padding:24px 20px 20px;color:var(--petrol);position:relative;box-shadow:var(--shadow)}
+.stat::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:4px}
+.stat.c1::before{background:var(--coral)} .stat.c2::before{background:var(--cyan)}
+.stat.c3::before{background:var(--amber)} .stat.c4::before{background:var(--sage)}
+.stat .v{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1;display:flex;align-items:center;gap:8px}
+.stat.c1 .v{color:var(--coral)} .stat.c2 .v{color:var(--cyan)}
+.stat.c3 .v{color:var(--amber)} .stat.c4 .v{color:#7fa6ad}
+.stat .v .tri{font-size:1.1rem}
+.stat .k{margin-top:12px;font-weight:500;color:var(--ink-soft);font-size:.96rem}
+.stat .note{font-family:var(--serif);font-style:italic;font-size:.85rem;color:#9aa;margin-top:2px}
+
+@media(max-width:900px){
+  .about .grid{grid-template-columns:1fr;gap:40px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .case{padding:28px}
+}
+@media(max-width:520px){.stat-grid{grid-template-columns:1fr 1fr}.stat .v{font-size:2rem}}
+</style>
+
+<!-- ============ ABOUT ============ -->
+<section class="about grain" id="about">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow reveal" style="color:var(--cyan)">Introduction</span>
+        <h2 class="reveal">I'm Jessica.</h2>
+        <p class="lead reveal">A paid advertising specialist who turns ad spend into measurable revenue — not just impressions.</p>
+        <p class="body reveal">With a background in finance and 6 years of hands-on marketing experience, I combine analytical rigour with commercial strategy to build campaigns that work for your business goals, not against them.</p>
+        <div class="stat-line reveal">Largest ad budget managed: £70K / month<br>All UK-based clients.</div>
+      </div>
+      <div class="brands-card reveal">
+        <div class="h"><b>5 Brands</b><i>Proven results</i></div>
+        <div class="brand-row"><span class="nm">GoSkydive</span><span class="tag">Adventure Tourism</span></div>
+        <div class="brand-row"><span class="nm">AB Building Products</span><span class="tag">Merchants · e-comm</span></div>
+        <div class="brand-row"><span class="nm">Fire Deck</span><span class="tag">B2B</span></div>
+        <div class="brand-row"><span class="nm">The Dormy House</span><span class="tag">Luxury Interiors · e-comm</span></div>
+        <div class="brand-row"><span class="nm">Regent Tailoring</span><span class="tag">Menswear · e-comm</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Case Studies</span>
+      <h2>Real budgets. Real revenue.</h2>
+      <p>Two recent multi-channel programmes, measured year-on-year. The headline numbers — and the cost discipline behind them.</p>
+    </div>
+
+    <!-- Case 1 -->
+    <article class="case reveal">
+      <div class="meta">
+        <div>
+          <div class="csnum">Case Study 1</div>
+          <h3>GoSkydive</h3>
+          <div class="chan">Multi-channel paid advertising · <b>Google Ads</b> · <b>Microsoft Advertising</b> · <b>Meta</b><br>Sep 2025 – Apr 2026</div>
+          <span class="sector">B2C · Adventure Tourism</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat c1"><div class="v"><span class="tri">▲</span>£339K</div><div class="k">Revenue (YoY)</div></div>
+        <div class="stat c2"><div class="v">6.84x</div><div class="k">Peak ROAS</div></div>
+        <div class="stat c3"><div class="v"><span class="tri">▼</span>76%</div><div class="k">Cost per Conversion</div></div>
+        <div class="stat c4"><div class="v"><span class="tri">▲</span>490%</div><div class="k">Purchases (YoY)</div></div>
+      </div>
+    </article>
+
+    <!-- Case 2 -->
+    <article class="case reveal">
+      <div class="meta">
+        <div>
+          <div class="csnum">Case Study 2</div>
+          <h3>Fire Deck</h3>
+          <div class="chan">Multi-channel paid advertising · <b>Google Ads</b> · <b>Microsoft Advertising</b> · <b>LinkedIn</b><br>Jul 2024 – Sept 2025</div>
+          <span class="sector">B2B</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat c1"><div class="v"><span class="tri">▲</span>5.51M</div><div class="k">Impressions (YoY)</div></div>
+        <div class="stat c2"><div class="v">7.70x</div><div class="k">Peak ROAS</div></div>
+        <div class="stat c3"><div class="v"><span class="tri">▼</span>22%</div><div class="k">Cost per Conversion</div></div>
+        <div class="stat c4"><div class="v"><span class="tri">▲</span>3,805%</div><div class="k">Enquiries / Leads (YoY)</div><div class="note">3,007 vs 77</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+/* ============ SERVICES ============ */
+.services{padding:110px 0;background:var(--sage);position:relative}
+.services .head{max-width:760px;margin-bottom:46px}
+.services h2{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:600;line-height:1.0;color:#fff}
+.services h2 .ink{color:var(--petrol)}
+.services .head p{color:var(--petrol);font-size:1.08rem;margin-top:14px;max-width:54ch;font-weight:500}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--card);border-radius:var(--r);padding:30px 28px;position:relative;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s;overflow:hidden}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px}
+.svc:nth-child(1)::before{background:var(--coral)} .svc:nth-child(2)::before{background:var(--cyan)}
+.svc:nth-child(3)::before{background:var(--amber)} .svc:nth-child(4)::before{background:var(--petrol)}
+.svc:nth-child(5)::before{background:var(--amber)} .svc:nth-child(6)::before{background:var(--coral)}
+.svc:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.svc .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.svc .ic svg{width:24px;height:24px;stroke-width:2;fill:none}
+.svc:nth-child(1) .ic{background:rgba(242,59,94,.14)} .svc:nth-child(1) .ic svg{stroke:var(--coral)}
+.svc:nth-child(2) .ic{background:rgba(47,155,179,.16)} .svc:nth-child(2) .ic svg{stroke:var(--cyan)}
+.svc:nth-child(3) .ic{background:rgba(242,162,62,.18)} .svc:nth-child(3) .ic svg{stroke:var(--amber)}
+.svc:nth-child(4) .ic{background:rgba(16,58,68,.12)} .svc:nth-child(4) .ic svg{stroke:var(--petrol)}
+.svc:nth-child(5) .ic{background:rgba(242,162,62,.18)} .svc:nth-child(5) .ic svg{stroke:var(--amber)}
+.svc:nth-child(6) .ic{background:rgba(242,59,94,.14)} .svc:nth-child(6) .ic svg{stroke:var(--coral)}
+.svc h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--petrol);margin-bottom:8px}
+.svc p{color:var(--ink-soft);font-size:.98rem}
+
+/* ============ PRICING ============ */
+.pricing{background:var(--paper-2)}
+.pricing .topbar{background:var(--petrol);color:var(--amber)}
+.pricing .topbar .wrap{display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:center;padding:20px 28px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.92rem}
+.pricing .topbar .sep{color:rgba(255,255,255,.3)}
+.pricing .body{padding:80px 0 110px;position:relative}
+.pricing h2{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:600;color:var(--petrol);line-height:1;margin-bottom:8px}
+.pricing .sub{color:var(--ink-soft);font-size:1.05rem;margin-bottom:44px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.tier{background:var(--card);border-radius:18px;padding:30px 26px;position:relative;box-shadow:var(--shadow-sm);border-top:7px solid;transition:transform .3s,box-shadow .3s}
+.tier:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.tier.t1{border-color:var(--cyan)} .tier.t3{border-color:var(--amber)} .tier.t4{border-color:var(--sage)}
+.tier.t2{border:none;padding-top:0;overflow:hidden}
+.tier.t2 .pop{background:var(--coral);color:#fff;margin:0 -26px 22px;padding:14px 26px;font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.tier .name{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--petrol)}
+.tier .price{font-family:var(--serif);font-size:2.5rem;font-weight:600;color:var(--coral);line-height:1;margin-top:10px}
+.tier .per{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+.tier .spend{color:var(--petrol);font-weight:600;font-size:.92rem;margin-bottom:18px}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.tier li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-soft);font-size:.95rem}
+.tier li svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--cyan);stroke-width:3;fill:none}
+.tier.t2 li svg{stroke:var(--coral)} .tier.t3 li svg{stroke:var(--amber)}
+.tier .cta{margin-top:22px}
+.tier .btn{width:100%;justify-content:center;padding:.75em 1em;font-size:.95rem}
+
+@media(max-width:980px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .svc-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+}
+</style>
+
+<!-- ============ SERVICES ============ -->
+<section class="services grain" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Paid advertising,<br><span class="ink">built to drive results</span></h2>
+      <p>A full-funnel toolkit — from account architecture to the reporting that proves it worked. Margin-first thinking at every step.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+        <h3>Campaign Strategy</h3><p>Full account build. Structure, campaign types, naming and bid models — built right from the start.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M14 8h6v6"/></svg></div>
+        <h3>Bidding Strategy</h3><p>Manual → smart bidding progression. Target CPA/ROAS, conversion value rules and margin-first thinking.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/><path d="M3 3h2l2.4 12.5a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 2-1.6L22 7H6"/></svg></div>
+        <h3>Shopping &amp; PMax</h3><p>Google Shopping and Performance Max built around margin, not just spend. Dynamic Meta product ads.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M22 21a7 7 0 0 0-5-6.7"/></svg></div>
+        <h3>Audience &amp; Retargeting</h3><p>Lookalikes from your best customers. Funnel-stage retargeting and high-intent segmentation.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 14l3-3 2 2 4-5"/></svg></div>
+        <h3>Monthly Reporting</h3><p>YoY comparison, platform breakdown, wins, issues and clear actions. No fluff.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <h3>Conversion Tracking</h3><p>Pixel, GA4, UTM framework and an attribution check — before a single pound is spent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="topbar"><div class="wrap"><span>Transparent</span><span class="sep">|</span><span>Results-focused</span><span class="sep">|</span><span>No Lock-in Contract</span></div></div>
+  <div class="body grain">
+    <div class="wrap">
+      <h2 class="reveal">Simple, honest pricing</h2>
+      <p class="sub reveal">Management fees only — your ad spend is separate and always your own. Scale up or down as you grow.</p>
+      <div class="price-grid">
+        <div class="tier t1 reveal">
+          <div class="name">Starter</div><div class="price">£350</div>
+          <div class="per">/ month</div><div class="spend">1 Platform · Up to £2k spend</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>1 ad platform</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Campaign setup &amp; build</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monthly report</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>1 strategy call per month</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bid strategy review</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ad copy direction</li>
+          </ul>
+          <div class="cta"><a href="#contact" class="btn btn-ghost">Get started</a></div>
+        </div>
+        <div class="tier t2 reveal">
+          <div class="pop">Most Popular</div>
+          <div style="padding:0 0">
+            <div class="name">Growth</div><div class="price">£650</div>
+            <div class="per">/ month</div><div class="spend">2 Platforms · Up to £5k spend</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>2 ad platforms</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Campaign setup &amp; build</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monthly report</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bi-weekly strategy calls</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bid strategy review</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ad creative direction</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Audience strategy</li>
+            </ul>
+            <div class="cta"><a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Get started →</a></div>
+          </div>
+        </div>
+        <div class="tier t3 reveal">
+          <div class="name">Scale</div><div class="price">£950</div>
+          <div class="per">/ month</div><div class="spend">3 Platforms · Up to £15k spend</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>3 ad platforms</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Multi-channel management</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monthly report</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bi-weekly strategy calls</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Shopping feed optimisations</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ad creative direction</li>
+          </ul>
+          <div class="cta"><a href="#contact" class="btn btn-ghost">Get started</a></div>
+        </div>
+        <div class="tier t4 reveal">
+          <div class="name">Enterprise</div><div class="price">Custom</div>
+          <div class="per">/ month</div><div class="spend">£15k+ monthly spend</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>All ad platforms</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Multi-channel management</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Campaign setup &amp; build</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Monthly report</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bespoke strategy &amp; SLA</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Klaviyo integration</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>On-site visit</li>
+          </ul>
+          <div class="cta"><a href="#contact" class="btn btn-ghost">Let's talk</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ============ PROCESS ============ */
+.process{padding:110px 0;background:var(--petrol);color:#fff}
+.process .head{max-width:760px;margin-bottom:46px}
+.process .eyebrow{color:var(--sage)}
+.process h2{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:600;line-height:1.02;margin-top:10px}
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--card);border-radius:var(--r);padding:30px 28px 28px;position:relative;color:var(--petrol);box-shadow:var(--shadow-sm);border-top:7px solid;transition:transform .3s}
+.step:hover{transform:translateY(-7px)}
+.step:nth-child(1){border-color:var(--coral)} .step:nth-child(2){border-color:var(--cyan)}
+.step:nth-child(3){border-color:var(--amber)} .step:nth-child(4){border-color:var(--petrol)}
+.step:nth-child(5){border-color:var(--amber)} .step:nth-child(6){border-color:var(--coral)}
+.step .num{position:absolute;top:-20px;left:24px;width:40px;height:40px;border-radius:11px;background:var(--sage);color:var(--petrol);
+  font-family:var(--serif);font-weight:600;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);
+  clip-path:polygon(20% 0,80% 0,100% 20%,100% 80%,80% 100%,20% 100%,0 80%,0 20%)}
+.step h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:6px 0 10px}
+.step p{color:var(--ink-soft);font-size:.97rem}
+
+/* ============ CONTACT ============ */
+.contact{padding:0;background:var(--sage);position:relative;overflow:hidden}
+.contact .inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;min-height:560px}
+.contact .copy{padding:90px 0 90px 0}
+.contact h2{font-family:var(--serif);font-size:clamp(2.8rem,6vw,5rem);font-weight:600;line-height:.98;color:#fff}
+.contact h2 .ink{color:var(--petrol)}
+.contact p{color:var(--petrol);font-size:1.08rem;max-width:50ch;margin-top:22px;font-weight:500}
+.contact .em{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:var(--petrol);color:#fff;padding:.95em 1.7em;border-radius:999px;font-weight:600;font-size:1.1rem;box-shadow:var(--shadow);transition:transform .25s}
+.contact .em:hover{transform:translateY(-3px)}
+.contact .em svg{width:20px;height:20px;stroke:var(--amber);fill:none;stroke-width:2}
+.contact .blobart{position:relative;justify-self:end;height:100%;display:flex;align-items:center}
+.contact .whiteblob{background:var(--paper-2);width:min(420px,80vw);aspect-ratio:1/1.08;
+  border-radius:58% 42% 48% 52% / 55% 50% 50% 45%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  animation:morph 16s ease-in-out infinite}
+.contact .whiteblob img{width:62%}
+
+/* ============ FOOTER ============ */
+footer{background:var(--petrol-deep);color:#cfe0e2;padding:50px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .brand .bn{color:#fff}
+footer .fcontacts{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:.95rem}
+footer .fcontacts a{display:inline-flex;gap:8px;align-items:center}
+footer .fcontacts svg{width:16px;height:16px;stroke:var(--amber);fill:none;stroke-width:2}
+footer .copyr{width:100%;border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:22px;font-size:.85rem;color:#8eaab0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer .chips{display:flex;gap:8px;flex-wrap:wrap}
+footer .chips span{font-size:.74rem;background:rgba(255,255,255,.07);padding:4px 11px;border-radius:999px;color:#bcd2d6}
+
+@media(max-width:980px){.proc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  .contact .inner{grid-template-columns:1fr;text-align:center}
+  .contact .copy{padding:80px 0 30px}
+  .contact p{margin-left:auto;margin-right:auto}
+  .contact .blobart{justify-self:center;padding-bottom:60px}
+}
+@media(max-width:600px){.proc-grid{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From first call to live campaigns</h2>
+    </div>
+    <div class="proc-grid">
+      <div class="step reveal"><div class="num">1</div><h3>Discovery Call</h3><p>Free 30 mins. I learn your goals, conversion values and what a win looks like. No commitment.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Account Audit</h3><p>Written findings: suggested structure, tracking, bidding, wasted spend and quick wins.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Strategy Plan</h3><p>Platform choice, campaign architecture, audience approach, bidding path and budget split. All in writing.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Build &amp; Launch</h3><p>Campaigns built to spec. Conversion tracking confirmed live before a single pound of spend is committed.</p></div>
+      <div class="step reveal"><div class="num">5</div><h3>Optimise &amp; Scale</h3><p>Weekly ROAS, CPA, creative fatigue and audience signal review. Budget scaled 20–30% at a time.</p></div>
+      <div class="step reveal"><div class="num">6</div><h3>Monthly Report</h3><p>Clear YoY comparison. Wins, issues, actions — boardroom-ready. You always know where your money went.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact grain" id="contact">
+  <div class="wrap">
+    <div class="inner">
+      <div class="copy reveal">
+        <h2>Ready to make your<br><span class="ink">ad spend work harder?</span></h2>
+        <p>Book a free 30-minute discovery call. I'll review your account and give you an honest view of what's working, what isn't, and exactly what I'd change.</p>
+        <p>Not set up yet? We'll discuss your business goals, reasonable spend expectations and the best approach to make a start with paid advertising.</p>
+        <a class="em" href="mailto:collate.create@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>collate.create@gmail.com</a>
+      </div>
+      <div class="blobart reveal">
+        <div class="whiteblob"><img src="assets/logo.png" alt="Collate & Create monogram"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" style="height:40px"><span class="bn">Collate &amp; Create<small style="color:var(--sage)">Paid Advertising</small></span></a>
+    <div class="fcontacts">
+      <a href="mailto:collate.create@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>collate.create@gmail.com</a>
+      <a href="tel:07714732025"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>07714 732025</a>
+    </div>
+    <div class="copyr">
+      <span>© 2026 Collate &amp; Create · Jessica Wylde · Performance Paid Media</span>
+      <div class="chips"><span>Google Ads</span><span>Meta</span><span>LinkedIn</span><span>Bing</span><span>TikTok</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// nav scroll state
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+// mobile menu
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+let open=false;
+burger.addEventListener('click',()=>{open=!open;mm.style.display=open?'flex':'none';
+  burger.children[0].style.transform=open?'translateY(7.5px) rotate(45deg)':'';
+  burger.children[1].style.opacity=open?'0':'1';
+  burger.children[2].style.transform=open?'translateY(-7.5px) rotate(-45deg)':'';});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{open=false;mm.style.display='none';
+  burger.children[0].style.transform='';burger.children[1].style.opacity='1';burger.children[2].style.transform='';}));
+// scroll reveal with stagger
+const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){
+  const sibs=[...e.target.parentElement.querySelectorAll('.reveal')];
+  e.target.style.transitionDelay=(Math.max(0,sibs.indexOf(e.target))%6*0.07)+'s';
+  e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
